@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6757e8">
+<title>BAC DZ | علوم تجريبية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{--purple:#6757e8;--ink:#20213b;--muted:#7b7d98;--bg:#f6f7ff;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Cairo,'Noto Naskh Arabic',sans-serif;color:var(--ink)}
+header{padding:24px 20px 26px;background:linear-gradient(135deg,#6757e8,#9b65ee);color:white;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:13px;font-weight:800;background:#ffffff25;border:1px solid #ffffff45;padding:6px 12px;border-radius:14px}
+h1{font-size:25px;margin:22px 0 3px;font-weight:800}header p{margin:0;color:#eeeaff;font-size:13px}
+main{padding:18px 16px 90px;max-width:720px;margin:auto}
+.search{display:flex;background:white;border-radius:16px;padding:12px 15px;gap:10px;box-shadow:0 6px 20px #4433aa0c;margin-top:-2px}
+.search input{border:0;outline:0;background:transparent;width:100%;font:inherit;font-size:14px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section h2{font-size:17px;margin:0}.small{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.stat{background:#ffffff22;border:1px solid #ffffff35;border-radius:16px;padding:10px;text-align:center}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#eeeaff}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.year{border:0;background:white;border-radius:13px;padding:12px 4px;font:700 14px Cairo;color:#454568;box-shadow:0 4px 14px #3630a00b;cursor:pointer}
+.year.active{background:var(--purple);color:white;box-shadow:0 6px 18px #6757e840}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.subject{border:0;text-align:right;background:white;border-radius:17px;padding:13px;cursor:pointer;display:flex;align-items:center;gap:11px;box-shadow:0 4px 14px #3630a00b;font:600 13px Cairo;color:var(--ink)}
+.subject .emoji{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px}
+.subject small{display:block;color:var(--muted);font-size:10px;font-weight:400}
+.list{display:grid;gap:10px}.paper{background:white;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}.paper .pdf{background:#fff0f2;color:#ef476f;border-radius:12px;padding:11px;font-size:20px}.paper strong{font-size:13px}.paper p{margin:2px 0 0;color:var(--muted);font-size:11px}.paper button{margin-right:auto;border:0;border-radius:10px;background:#eeeaff;color:var(--purple);font:700 12px Cairo;padding:8px 12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);display:flex;justify-content:center;gap:20px;padding:10px;border-top:1px solid #e9e9f5}.nav button{border:0;background:transparent;color:var(--muted);font:600 12px Cairo;cursor:pointer}.nav button.active{color:var(--purple)}
+.notice{background:#fff8e7;border:1px solid #ffe4a8;border-radius:14px;padding:12px;font-size:12px;color:#855c13;margin-top:12px}
+.hide{display:none}
+@media(min-width:560px){.years{grid-template-columns:repeat(6,1fr)}.subjects{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="top"><span class="logo">BAC DZ ✦</span><span>☀️</span></div>
+<h1>رحلتك نحو البكالوريا تبدأ هنا</h1><p>أرشيف مواضيع بكالوريا الجزائر • شعبة علوم تجريبية</p>
+<div class="stats"><div class="stat"><b>19</b><span>سنة أرشيف</span></div><div class="stat"><b>9</b><span>مواد دراسية</span></div><div class="stat"><b>2026</b><span>آخر سنة</span></div></div></header>
+<main>
+<div class="search"><span>⌕</span><input id="search" placeholder="ابحث عن مادة أو سنة..."></div>
+<div class="section"><h2>اختر السنة</h2><span class="small" id="yearLabel">السنة: 2026</span></div>
+<div class="years" id="years"></div>
+<div class="section"><h2>المواد</h2><span class="small">علوم تجريبية</span></div>
+<div class="subjects" id="subjects"></div>
+<div class="section"><h2 id="paperTitle">مواضيع 2026</h2><span class="small">دورة عادية / استدراكية</span></div>
+<div class="list" id="papers"></div>
+<div class="notice">📌 هذه نسخة واجهة أولية. ملفات PDF الرسمية والحلول لم تُرفق بعد، وسيتم إدراجها عند توفير مصادر موثوقة.</div>
+</main>
+<div class="nav"><button class="active" onclick="tab(this,'home')">⌂ الرئيسية</button><button onclick="tab(this,'fav')">☆ المفضلة</button><button onclick="tab(this,'about')">ⓘ حول التطبيق</button></div>
+<script>
+const subjects=[['العلوم الطبيعية','🧬','#e5f8ee'],['الفيزياء','⚛️','#e8f2ff'],['الرياضيات','📐','#fff0e3'],['اللغة العربية','📚','#f2eaff'],['العلوم الإسلامية','☪️','#e2f8f7'],['الفلسفة','💡','#fff6d9'],['التاريخ والجغرافيا','🌍','#e9efff'],['اللغة الفرنسية','🇫🇷','#ffe9ef'],['اللغة الإنجليزية','🇬🇧','#e8f8ff']];
+let selectedYear=2026,selectedSubject=subjects[0][0],favorites=new Set();
+const years=document.getElementById('years');
+for(let y=2026;y>=2008;y--){let b=document.createElement('button');b.className='year'+(y===selectedYear?' active':'');b.textContent=y;b.onclick=()=>{selectedYear=y;document.querySelectorAll('.year').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('yearLabel').textContent='السنة: '+y;renderPapers()};years.append(b)}
+const subjectBox=document.getElementById('subjects');
+subjects.forEach(([name,emoji,color])=>{let b=document.createElement('button');b.className='subject';b.innerHTML=`<span class="emoji" style="background:${color}">${emoji}</span><span>${name}<small>موضوع + حل نموذجي</small></span>`;b.onclick=()=>{selectedSubject=name;renderPapers();document.getElementById('paperTitle').textContent='مواضيع '+selectedYear+' • '+name};subjectBox.append(b)});
+function renderPapers(){document.getElementById('paperTitle').textContent='مواضيع '+selectedYear+' • '+selectedSubject;let box=document.getElementById('papers');box.innerHTML='';['الدورة العادية','الدورة الاستدراكية'].forEach((session,i)=>{let row=document.createElement('div');row.className='paper';row.innerHTML=`<span class="pdf">▤</span><span><strong>${selectedSubject}</strong><p>${selectedYear} • ${session} • PDF</p></span><button onclick="fav('${selectedYear}-${selectedSubject}-${i}',this)">☆ حفظ</button>`;box.append(row)})}
+function fav(key,btn){if(favorites.has(key)){favorites.delete(key);btn.textContent='☆ حفظ'}else{favorites.add(key);btn.textContent='★ محفوظ'} }
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.trim();document.querySelectorAll('.subject').forEach(el=>el.style.display=el.textContent.includes(q)?'flex':'none');document.querySelectorAll('.year').forEach(el=>el.style.display=el.textContent.includes(q)?'block':'none')});
+function tab(btn,name){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===btn));if(name==='fav')alert('المفضلة: '+favorites.size+' موضوع محفوظ في هذه الجلسة.');if(name==='about')alert('BAC DZ — نسخة أولية لأرشيف بكالوريا علوم تجريبية الجزائر.')}
+renderPapers();
+</script></body></html>
